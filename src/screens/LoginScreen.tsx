@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { colors } from '../components/theme';
 
@@ -5,7 +6,23 @@ type Props = {
   onLogin: () => void;
 };
 
+const VALID_EMAIL = 'desarrollador@empresa.cl';
+const VALID_PASSWORD = 'demo1234';
+
 export function LoginScreen({ onLogin }: Props) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleLogin = () => {
+    if (email === VALID_EMAIL && password === VALID_PASSWORD) {
+      setErrorMessage('');
+      onLogin();
+    } else {
+      setErrorMessage('Correo o contrasena incorrectos. Use las credenciales de demo.');
+    }
+  };
+
   return (
     <View style={styles.screen}>
       <View style={styles.brandBlock}>
@@ -24,6 +41,8 @@ export function LoginScreen({ onLogin }: Props) {
           placeholderTextColor="#98A2B3"
           keyboardType="email-address"
           autoCapitalize="none"
+          value={email}
+          onChangeText={setEmail}
         />
         <Text style={styles.label}>Contrasena</Text>
         <TextInput
@@ -31,8 +50,13 @@ export function LoginScreen({ onLogin }: Props) {
           placeholder="********"
           placeholderTextColor="#98A2B3"
           secureTextEntry
+          value={password}
+          onChangeText={setPassword}
         />
-        <TouchableOpacity style={styles.button} onPress={onLogin}>
+        {errorMessage !== '' && (
+          <Text style={styles.errorText}>{errorMessage}</Text>
+        )}
+        <TouchableOpacity style={styles.button} onPress={handleLogin}>
           <Text style={styles.buttonText}>Ingresar</Text>
         </TouchableOpacity>
       </View>
@@ -97,6 +121,12 @@ const styles = StyleSheet.create({
     color: colors.ink,
     marginBottom: 16,
     backgroundColor: '#FAFCFF'
+  },
+  errorText: {
+    color: colors.danger,
+    fontSize: 13,
+    marginBottom: 12,
+    lineHeight: 19
   },
   button: {
     height: 50,
